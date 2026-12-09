@@ -147,8 +147,8 @@ export function Hero() {
             ))}
           </div>
           <h1 className="animate-rise text-5xl font-normal leading-[1.04] tracking-[-0.02em] drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)] [animation-delay:120ms] md:text-[5.5rem]">
-            AI automation for
-            <br className="hidden sm:block" /> <em className="accent-serif">business operations.</em>
+            AI business automation
+            <br className="hidden sm:block" /> <em className="accent-serif">for your operations.</em>
           </h1>
           <p className="animate-rise mt-6 max-w-2xl text-base text-foreground/85 [animation-delay:240ms] md:text-lg">
             {DESCRIPTION}

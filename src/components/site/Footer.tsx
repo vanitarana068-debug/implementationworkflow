@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { AUDIT_URL, BRAND, DESCRIPTION, NAV, PILLARS, TAGLINE } from "@/lib/site";
+import { AUDIT_URL, BRAND, DESCRIPTION, NAV, PAGES, PILLARS, TAGLINE } from "@/lib/site";
 import { Backdrop } from "./Hero";
 import { BrandLockup } from "./Logo";
 
@@ -50,6 +50,13 @@ export function Footer() {
             </a>
           ))}
         </nav>
+<nav aria-label="Services and guides" className="flex flex-col gap-3">
+{PAGES.map((p) => (
+<a key={p.path} href={p.path} className="label-mono text-foreground/60 transition-colors hover:text-foreground">
+{p.label}
+</a>
+))}
+</nav>
       </div>
       <div className="label-mono mt-12 flex flex-col justify-between gap-2 text-foreground/70 sm:flex-row">
         <span>© {new Date().getFullYear()} {BRAND}</span>

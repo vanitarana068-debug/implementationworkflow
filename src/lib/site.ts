@@ -51,3 +51,15 @@ export function calculate(i: CalcInput) {
     annual: (costSavings + extraRevenue) * 12,
   };
 }
+
+
+// SEO
+export const SITE_URL = "https://www.auredux.com";
+export const OG_IMAGE = SITE_URL + "/og-image.png";
+
+// The three inner pages (used by the footer, 404 page and sitemap links).
+export const PAGES = [
+  { path: "/ai-workflow-automation", label: "AI workflow automation" },
+  { path: "/ai-receptionist", label: "AI receptionist" },
+  { path: "/how-to-choose-workflow-automation", label: "How to choose a workflow to automate" },
+] as const;

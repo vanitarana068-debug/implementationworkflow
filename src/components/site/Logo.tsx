@@ -2,7 +2,7 @@ import { BRAND } from "@/lib/site";
 
 // The Auredux "A" emblem (cut from the brand artwork, transparent background).
 export function Logo({ className = "h-6" }: { className?: string }) {
-  return <img src="/aurevix-mark.png" alt="" aria-hidden width={657} height={339} className={`w-auto select-none ${className}`} draggable={false} />;
+  return <img src="/aurevix-mark.webp" alt="" aria-hidden width={256} height={132} decoding="async" className={`w-auto select-none ${className}`} draggable={false} />;
 }
 
 // Emblem + wordmark styled like the brand artwork: silver letters, cyan X.

@@ -8,10 +8,47 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type LinkHTMLAttributes, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { DESCRIPTION, PAGES, SITE_URL } from "../lib/site";
+
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap";
+
+// Makes the Google Fonts stylesheet non-blocking: it loads as print, then switches to all.
+const FONT_SWAP =
+  "(function(){function run(){var l=document.querySelector('link[data-fonts]');if(!l)return;var f=function(){l.media='all'};if(l.sheet){f()}else{l.addEventListener('load',f)}}if(document.querySelector('link[data-fonts]')){run()}else{document.addEventListener('DOMContentLoaded',run)}})();";
+
+const siteGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": SITE_URL + "/#organization",
+      name: "Auredux",
+      url: SITE_URL + "/",
+      logo: { "@type": "ImageObject", url: SITE_URL + "/aurevix-icon.png", width: 512, height: 512 },
+      description: DESCRIPTION,
+      knowsAbout: [
+        "AI business automation",
+        "AI workflow automation",
+        "AI receptionist",
+        "Lead follow-up automation",
+        "Customer enquiry management",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": SITE_URL + "/#website",
+      url: SITE_URL + "/",
+      name: "Auredux",
+      inLanguage: "en-GB",
+      publisher: { "@id": SITE_URL + "/#organization" },
+    },
+  ],
+};
 
 function NotFoundComponent() {
   return (
@@ -28,8 +65,16 @@ function NotFoundComponent() {
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
-          </Link>
-        </div>
+</Link>
+</div>
+<nav aria-label="Pages" className="mt-8 text-sm">
+<p className="text-muted-foreground">Or explore:</p>
+<ul className="mt-2 space-y-1">
+{PAGES.map((p) => (
+<li key={p.path}><a className="underline" href={p.path}>{p.label}</a></li>
+))}
+</ul>
+</nav>
       </div>
     </div>
   );
@@ -87,15 +132,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Auredux" },
       { name: "format-detection", content: "telephone=no" },
-      { title: "Auredux — Intelligence Beyond Operations" },
-      { name: "description", content: "We engineer intelligent systems that automate operations, accelerate growth and transform the way businesses work." },
+      { title: "AI Business Automation Agency | Auredux" },
+      { name: "description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
+    scripts: [
+{ type: "application/ld+json", children: JSON.stringify(siteGraph) },
+{ children: FONT_SWAP },
+],
+links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" },
+      { rel: "stylesheet", href: FONTS_URL, media: "print", "data-fonts": "" } as LinkHTMLAttributes<HTMLLinkElement>,
       {
         rel: "stylesheet",
         href: appCss,
@@ -116,6 +165,9 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+<noscript>
+<link rel="stylesheet" href={FONTS_URL} />
+</noscript>
       </head>
       <body>
         {children}

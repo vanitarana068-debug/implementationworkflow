@@ -9,19 +9,34 @@ import { Stats } from "@/components/site/Stats";
 import { Dashboard } from "@/components/site/Dashboard";
 import { MobileCTA } from "@/components/site/MobileCTA";
 import { usePagePolish } from "@/components/site/useEffects";
+import { faqs } from "@/lib/faq";
+import { faqLd, seoHead } from "@/lib/seo";
+
+const solutionNames = [
+  "AI Receptionist",
+  "AI Lead Generation",
+  "AI Customer Management",
+  "AI Marketing Automation",
+  "AI Business Analytics",
+  "AI Workflow Automation",
+];
+
+const solutionsLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Auredux AI automation solutions",
+  itemListElement: solutionNames.map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+};
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://www.auredux.com/" }],
-    meta: [
-      { title: "AI Business Automation Services | Auredux" },
-      { name: "description", content: "Automate workflows, follow up with leads, and manage customer enquiries with AI solutions from Auredux." },
-      { property: "og:title", content: "AI Business Automation Services | Auredux" },
-      { property: "og:description", content: "Automate workflows, follow up with leads, and manage customer enquiries with AI solutions from Auredux." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    seoHead({
+      path: "/",
+      title: "AI Business Automation Agency: Workflows & Leads | Auredux",
+      description:
+        "Auredux is an AI automation agency. Automate workflows, follow up with leads and manage customer enquiries 24/7 with AI systems. Get your free AI audit.",
+      jsonLd: [faqLd(faqs), solutionsLd],
+    }),
   component: Index,
 });
 
@@ -29,7 +44,7 @@ function Index() {
   usePagePolish();
   return (
     <div className="min-h-screen">
-      <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Auredux", url: "https://www.auredux.com/" })}</script><Header />
+      <Header />
       <main>
         <Hero />
         <Stats />
@@ -39,6 +54,7 @@ function Index() {
         <nav aria-label="Explore services" className="mx-auto flex max-w-6xl flex-wrap gap-6 px-6 pb-10">
           <a className="underline" href="/ai-receptionist">Explore AI receptionist services</a>
           <a className="underline" href="/ai-workflow-automation">Explore AI workflow automation</a>
+<a className="underline" href="/how-to-choose-workflow-automation">How to choose a workflow to automate</a>
         </nav>
         <Process />
         <WorkflowDemo />
